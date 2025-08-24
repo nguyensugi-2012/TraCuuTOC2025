@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Quản Trị</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Vùng chứa sao rơi -->
+    <div id="stars-container"></div>
+
+    <div class="glass-container">
+        <!-- ... nội dung chính của trang admin giữ nguyên ... -->
+        <h1>Quản Lý Điểm Thi</h1>
+        <div style="text-align: right; margin-bottom: 20px;"><button id="openUploadModalBtn" style="width: auto;">Nhập Hàng Loạt từ Excel</button></div>
+        <div id="uploadModal" class="modal"><div class="modal-content"><span class="close-button">&times;</span><div class="form-container"><h2>Nhập Hàng Loạt</h2><p>Nhập dữ liệu từ file Excel. Vui lòng sử dụng đúng định dạng file mẫu.</p><a href="/download-sample" class="download-link">Tải File Mẫu (.xlsx)</a><form action="/admin/upload" method="POST" enctype="multipart/form-data" style="margin-top: 15px;"><div class="form-group"><label for="excelFile">Chọn file Excel:</label><input type="file" name="excelFile" id="excelFile" accept=".xlsx, .xls" required style="padding: 10px; width: 100%;"></div><button type="submit">Upload và Nhập Dữ Liệu</button></form></div></div></div>
+        <div class="form-container"><h2>Thêm Thí Sinh Mới</h2><form action="/admin/add" method="POST"><div class="form-group"><label for="so_bao_danh">Số Báo Danh:</label><input type="text" id="so_bao_danh" name="so_bao_danh" required></div><div class="form-group"><label for="ho_ten">Họ và Tên:</label><input type="text" id="ho_ten" name="ho_ten" required></div><div class="form-group"><label for="diem_khoi_hanh">Điểm Khởi hành:</label><input type="number" id="diem_khoi_hanh" name="diem_khoi_hanh" required></div><div class="form-group"><label for="diem_vuot_chuong_ngai_vat">Điểm Vượt CNV:</label><input type="number" id="diem_vuot_chuong_ngai_vat" name="diem_vuot_chuong_ngai_vat" required></div><button type="submit">Thêm Thí Sinh</button></form></div>
+        <div class="table-container"><h2>Bảng Xếp Hạng</h2><div class="table-wrapper"><table><thead><tr><th>Hạng</th><th>SBD</th><th>Họ Tên</th><th>Điểm KH</th><th>Điểm VCNV</th><th>Tổng Điểm</th><th>Hành động</th></tr></thead><tbody><% if (danhSachThiSinh.length > 0) { %><% danhSachThiSinh.forEach((ts, index) => { %><tr><td><%= index + 1 %></td><td><%= ts.so_bao_danh %></td><td><%= ts.ho_ten %></td><td><%= ts.diem_khoi_hanh %></td><td><%= ts.diem_vuot_chuong_ngai_vat %></td><td><strong><%= ts.tong_diem %></strong></td><td><form action="/admin/delete/<%= ts.id %>" method="POST" style="display:inline;"><button type="submit" class="delete-btn">Xóa</button></form></td></tr><% }) %><% } else { %><tr><td colspan="7">Chưa có dữ liệu thí sinh.</td></tr><% } %></tbody></table></div></div>
+    </div>
+    
+    <!-- THÊM MỚI: Modal Xác Nhận Đăng Xuất -->
+    <div id="confirmLogoutModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <h2>Xác nhận Đăng xuất</h2>
+            <p style="font-size: 1.1em; margin: 20px 0;">Bạn có chắc chắn muốn đăng xuất không?</p>
+            <div class="confirm-buttons">
+                <button id="confirmLogoutYes" class="confirm-btn-yes">Chắc chắn</button>
+                <button id="confirmLogoutNo" class="confirm-btn-no">Hủy bỏ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nút Đăng xuất FAB (Floating Action Button) -->
+    <!-- Đã thêm ID="logoutBtn" và sửa href="#" -->
+    <a href="#" id="logoutBtn" class="logout-fab" title="Đăng xuất">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"/></svg>
+    </a>
+
+    <!-- CẬP NHẬT: Toàn bộ khối script ở cuối -->
+    <script>
+        // Script tạo sao rơi
+        const starsContainer = document.getElementById('stars-container'); const NUM_STARS = 100; for (let i = 0; i < NUM_STARS; i++) { const star = document.createElement('div'); star.classList.add('star'); const size = Math.random() * 3 + 1; star.style.width = `${size}px`; star.style.height = `${size}px`; star.style.left = `${Math.random() * 100}vw`; star.style.animationDuration = `${Math.random() * 3 + 2}s`; star.style.animationDelay = `${Math.random() * 5}s`; starsContainer.appendChild(star); }
+
+        // Logic cho Modal Nhập hàng loạt
+        const uploadModal = document.getElementById('uploadModal');
+        const openUploadBtn = document.getElementById('openUploadModalBtn');
+        const closeUploadBtn = uploadModal.querySelector('.close-button');
+        openUploadBtn.onclick = function() { uploadModal.style.display = 'block'; };
+        closeUploadBtn.onclick = function() { uploadModal.style.display = 'none'; };
+
+        // Logic cho Modal Xác nhận Đăng xuất
+        const confirmModal = document.getElementById('confirmLogoutModal');
+        const logoutButton = document.getElementById('logoutBtn');
+        const confirmYes = document.getElementById('confirmLogoutYes');
+        const confirmNo = document.getElementById('confirmLogoutNo');
+        
+        logoutButton.addEventListener('click', function(event) {
+            event.preventDefault(); // Ngăn chặn việc chuyển trang ngay lập tức
+            confirmModal.style.display = 'block';
+        });
+
+        confirmNo.onclick = function() {
+            confirmModal.style.display = 'none';
+        }
+
+        confirmYes.onclick = function() {
+            window.location.href = '/logout'; // Chuyển đến trang đăng xuất
+        }
+
+        // Đóng modal khi click ra ngoài
+        window.onclick = function(event) {
+            if (event.target == uploadModal) {
+                uploadModal.style.display = 'none';
+            }
+            if (event.target == confirmModal) {
+                confirmModal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>

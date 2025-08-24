@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết Quả Thi</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Thêm Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Vùng chứa sao rơi -->
+    <div id="stars-container"></div>
+
+    <div class="glass-container result-container">
+        <h1>Kết Quả Tra Cứu</h1>
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } else if (thiSinh) { %>
+            <h2>Thí sinh: <%= thiSinh.ho_ten %></h2>
+            <p><strong>Số báo danh:</strong> <%= thiSinh.so_bao_danh %></p>
+            <p><strong>Điểm Khởi hành:</strong> <%= thiSinh.diem_khoi_hanh %></p>
+            <p><strong>Điểm Vượt chướng ngại vật:</strong> <%= thiSinh.diem_vuot_chuong_ngai_vat %></p>
+            <hr>
+            <h3><strong>Tổng điểm: <%= thiSinh.tong_diem %></strong></h3>
+            <h3><strong>Xếp hạng: <%= xepHang %></strong></h3>
+        <% } %>
+        <a href="/" class="back-link">Quay lại trang tra cứu</a>
+    </div>
+
+    <!-- Script tạo sao rơi -->
+    <script>
+        const starsContainer = document.getElementById('stars-container');
+        const NUM_STARS = 100;
+        for (let i = 0; i < NUM_STARS; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

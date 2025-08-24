@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1756003533638",
+    "so_bao_danh": "001",
+    "ho_ten": "Phan Nguyên Thịnh",
+    "diem_khoi_hanh": 45,
+    "diem_vuot_chuong_ngai_vat": 15,
+    "tong_diem": 60
+  },
+  {
+    "id": "17560050529380.7273991377697859",
+    "so_bao_danh": "002",
+    "ho_ten": "Huỳnh Lê Ngọc My",
+    "diem_khoi_hanh": 41,
+    "diem_vuot_chuong_ngai_vat": 12,
+    "tong_diem": 53
+  },
+  {
+    "id": "17560050529380.8612239508497015",
+    "so_bao_danh": "003",
+    "ho_ten": "Trương Trần Tấn Phước",
+    "diem_khoi_hanh": 42,
+    "diem_vuot_chuong_ngai_vat": 13,
+    "tong_diem": 55
+  },
+  {
+    "id": "17560050529380.2874832376097274",
+    "so_bao_danh": "004",
+    "ho_ten": "Lê Văn Duy Khoa",
+    "diem_khoi_hanh": 43,
+    "diem_vuot_chuong_ngai_vat": 14,
+    "tong_diem": 57
+  }
+]

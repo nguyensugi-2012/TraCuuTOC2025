@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Nhập Quản Trị</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Vùng chứa sao rơi -->
+    <div id="stars-container"></div>
+
+    <div class="glass-container" style="max-width: 450px;">
+        <h1>Đăng Nhập Admin</h1>
+
+        <%# Kiểm tra xem có query 'error' trên URL không để hiển thị thông báo lỗi %>
+        <% if (typeof error !== 'undefined') { %>
+            <p style="background: #d9534f; padding: 10px; border-radius: 8px; text-align: center;">
+                Tên tài khoản hoặc mật khẩu không chính xác!
+            </p>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label for="username">Tên tài khoản:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Đăng Nhập</button>
+        </form>
+    </div>
+
+    <!-- Script tạo sao rơi -->
+    <script>
+        const starsContainer = document.getElementById('stars-container');
+        const NUM_STARS = 100;
+        for (let i = 0; i < NUM_STARS; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

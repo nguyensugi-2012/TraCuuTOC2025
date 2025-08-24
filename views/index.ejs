@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tra Cứu Kết Quả Thi</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Thêm Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Vùng chứa sao rơi -->
+    <div id="stars-container"></div>
+
+    <div class="glass-container">
+        <h1>Tra Cứu Điểm Thi</h1>
+        <form action="/tracuu" method="POST">
+            <div class="form-group">
+                <label for="so_bao_danh">Số Báo Danh:</label>
+                <input type="text" id="so_bao_danh" name="so_bao_danh" required>
+            </div>
+            <div class="form-group">
+                <label for="ho_ten">Họ và Tên:</label>
+                <input type="text" id="ho_ten" name="ho_ten" required>
+            </div>
+            <button type="submit">Tra Cứu</button>
+        </form>
+    </div>
+
+    <!-- Script tạo sao rơi -->
+    <script>
+        const starsContainer = document.getElementById('stars-container');
+        const NUM_STARS = 100;
+
+        for (let i = 0; i < NUM_STARS; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            const size = Math.random() * 3 + 1; // Kích thước từ 1px đến 4px
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`; // Tốc độ rơi từ 2s đến 5s
+            star.style.animationDelay = `${Math.random() * 5}s`; // Bắt đầu rơi sau 0s đến 5s
+
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

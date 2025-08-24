@@ -1,0 +1,76 @@
+/* --- 1. Cài đặt font chữ và background động --- */
+body { font-family: 'Poppins', sans-serif; margin: 0; padding: 20px; color: #fff; background: linear-gradient(to bottom, #0c1a3e, #1a3a6e); min-height: 100vh; }
+#stars-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.star { position: absolute; background-color: #fff; border-radius: 50%; opacity: 0; animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translateY(-20vh); opacity: 1; } 100% { transform: translateY(120vh); opacity: 0; } }
+
+/* --- 3. Hiệu ứng "Liquid Glass" (Glassmorphism) --- */
+.glass-container { max-width: 800px; margin: 40px auto; padding: 30px 40px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+
+/* --- 4. Căn chỉnh các thành phần bên trong --- */
+h1, h2, h3 { text-align: center; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.4); }
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: 400; }
+input[type="text"], input[type="number"], input[type="password"] { width: 100%; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 10px; background: rgba(255, 255, 255, 0.15); color: #fff; font-family: 'Poppins', sans-serif; font-size: 16px; box-sizing: border-box; }
+input::placeholder { color: rgba(255, 255, 255, 0.7); }
+button { background: linear-gradient(45deg, #2a94f3, #0b57e3); color: white; padding: 12px 20px; border: none; border-radius: 10px; cursor: pointer; width: 100%; font-size: 18px; font-family: 'Poppins', sans-serif; font-weight: 600; transition: all 0.3s ease; }
+button:hover { box-shadow: 0 0 20px rgba(42, 148, 243, 0.7); transform: translateY(-2px); }
+.result-container p { font-size: 1.1em; padding: 5px 0; }
+.back-link { display: block; margin-top: 30px; text-align: center; color: #a7d1f7; text-decoration: none; font-weight: 600; }
+.download-link { display: inline-block; padding: 10px 15px; background-color: #17a2b8; color: white; text-decoration: none; border-radius: 8px; transition: background-color 0.3s ease; }
+.download-link:hover { background-color: #138496; }
+input[type="file"] { background: transparent; border: none; }
+
+/* --- 5. CSS cho Bảng có cuộn dọc (ĐÃ CẬP NHẬT) --- */
+.table-wrapper {
+    max-height: 50vh;
+    overflow-y: auto;
+    position: relative;
+    /* XÓA BỎ padding-right ở đây vì nó không hiệu quả */
+}
+.table-wrapper table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: rgba(38, 50, 56, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.table-wrapper table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+.table-wrapper th, .table-wrapper td { padding: 15px; text-align: left; white-space: nowrap; }
+.table-wrapper tbody tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.table-wrapper th:nth-child(3), .table-wrapper td:nth-child(3) { white-space: normal; min-width: 200px; }
+.delete-btn { background: #d9534f; padding: 8px 12px; font-size: 14px; }
+.delete-btn:hover { background: #c9302c; box-shadow: none; transform: none; }
+
+/* THÊM MỚI: Đoạn code sửa lỗi thanh cuộn che nội dung */
+.table-wrapper table th:last-child,
+.table-wrapper table td:last-child {
+    padding-right: 30px; /* Thêm khoảng đệm lớn hơn cho cột cuối cùng */
+}
+
+/* Tùy chỉnh thanh cuộn */
+.table-wrapper::-webkit-scrollbar { width: 8px; }
+.table-wrapper::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+.table-wrapper::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); border-radius: 10px; }
+.table-wrapper::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.6); }
+
+/* --- 6. CSS cho Modal (Cửa sổ Pop-up) --- */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.6); }
+.modal-content { background: rgba(38, 50, 56, 0.8); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); margin: 10% auto; padding: 25px 35px; border: 1px solid rgba(255, 255, 255, 0.2); width: 80%; max-width: 500px; border-radius: 15px; position: relative; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); animation: fadeIn 0.4s; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.close-button { color: #aaa; position: absolute; top: 15px; right: 25px; font-size: 28px; font-weight: bold; }
+.close-button:hover, .close-button:focus { color: #fff; text-decoration: none; cursor: pointer; }
+
+/* --- 7. CSS cho Nút Đăng xuất FAB --- */
+.logout-fab { position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 60px; height: 60px; background-color: #f44336; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); transition: all 0.3s ease; }
+.logout-fab:hover { transform: translateY(-3px); box-shadow: 0 0 20px 5px rgba(244, 67, 54, 0.7); }
+.logout-fab svg { width: 28px; height: 28px; fill: white; }
+
+/* --- 8. CSS cho các nút trong Modal Xác nhận --- */
+.confirm-buttons { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 25px; }
+.confirm-buttons button { width: 80%; max-width: 250px; padding: 12px 25px; font-size: 16px; font-weight: 500; }
+.confirm-btn-yes { background: #d9534f; }
+.confirm-btn-yes:hover { background: #c9302c; box-shadow: 0 0 15px rgba(217, 83, 79, 0.6); }
+.confirm-btn-no { background: #6c757d; }
+.confirm-btn-no:hover { background: #5a6268; box-shadow: none; }
