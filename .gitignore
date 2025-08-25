@@ -1,0 +1,8 @@
+# Thư mục chứa các thư viện đã cài đặt
+node_modules
+
+# File chứa các biến môi trường và mật khẩu bí mật
+.env
+
+# File database JSON cũ, không còn sử dụng
+database.json
