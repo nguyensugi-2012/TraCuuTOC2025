@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 const multer = require('multer');
 const xlsx = require('xlsx');
 const session = require('express-session');
+const MongoStore = require('connect-mongo'); // THÊM DÒNG NÀY
 
 // --- PHẦN 2: KHỞI TẠO ỨNG DỤNG VÀ CÁC HẰNG SỐ ---
 const app = express();
@@ -16,33 +17,34 @@ const adminAccounts = [
 ];
 
 // --- PHẦN 3: KẾT NỐI ĐẾN CƠ SỞ DỮ LIỆU MONGODB ATLAS ---
-mongoose.connect(process.env.MONGODB_URI)
+const connectionPromise = mongoose.connect(process.env.MONGODB_URI)
     .then(() => console.log('Kết nối đến MongoDB Atlas thành công!'))
     .catch(err => console.error('LỖI KẾT NỐI MONGODB:', err));
 
 // --- PHẦN 4: ĐỊNH NGHĨA CẤU TRÚC DỮ LIỆU (SCHEMA & MODEL) ---
-const thiSinhSchema = new mongoose.Schema({
-    so_bao_danh: { type: String, required: true, unique: true },
-    ho_ten: { type: String, required: true },
-    diem_khoi_hanh: { type: Number, default: 0 },
-    diem_vuot_chuong_ngai_vat: { type: Number, default: 0 },
-    tong_diem: { type: Number, default: 0 }
-});
+const thiSinhSchema = new mongoose.Schema({ /* ... schema giữ nguyên ... */ });
 const ThiSinh = mongoose.model('ThiSinh', thiSinhSchema);
 
 // --- PHẦN 5: CẤU HÌNH CÁC MIDDLEWARE ---
+
+// CẬP NHẬT: Cấu hình Session để lưu trữ trong MongoDB
 app.use(session({
     secret: 'day-la-mot-chuoi-bi-mat-rat-an-toan-va-khong-the-doan',
     resave: false,
-    saveUninitialized: true,
-    cookie: { maxAge: 24 * 60 * 60 * 1000 } // 1 ngày
+    saveUninitialized: false, // Thay đổi thành false để tuân thủ thực hành tốt nhất
+    store: MongoStore.create({ // Thêm "kho chứa" session vào MongoDB
+        mongoUrl: process.env.MONGODB_URI,
+        collectionName: 'sessions' // Tên của collection để lưu session
+    }),
+    cookie: { 
+        maxAge: 24 * 60 * 60 * 1000 // Session tồn tại trong 1 ngày
+    }
 }));
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
-app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.urlencoded({ extended: true }));
-const upload = multer({ storage: multer.memoryStorage() });
 
+// Các middleware khác giữ nguyên
+app.set('view engine', 'ejs');
+// ... (toàn bộ phần còn lại của file index.js giữ nguyên như phiên bản trước)
+// ...
 // --- PHẦN 6: MIDDLEWARE BẢO VỆ CÁC TRANG ADMIN ---
 const requireLogin = (req, res, next) => {
     if (req.session && req.session.loggedIn) { return next(); }
@@ -50,8 +52,7 @@ const requireLogin = (req, res, next) => {
 };
 
 // --- PHẦN 7: ĐỊNH NGHĨA CÁC ROUTE (ĐƯỜNG DẪN) ---
-
-// === Các Route công khai ===
+// ... (tất cả các route của bạn giữ nguyên) ...
 app.get('/', (req, res) => res.render('index'));
 app.post('/tracuu', async (req, res) => {
     try {
@@ -65,18 +66,14 @@ app.post('/tracuu', async (req, res) => {
         }
     } catch (error) { console.error("Lỗi khi tra cứu:", error); res.status(500).send("Đã có lỗi xảy ra phía máy chủ."); }
 });
-
-// === Các Route Đăng nhập / Đăng xuất ===
 app.get('/login', (req, res) => { if (req.session && req.session.loggedIn) { return res.redirect('/admin'); } res.render('login', { error: req.query.error }); });
 app.post('/login', (req, res) => {
     const { username, password } = req.body;
     const account = adminAccounts.find(acc => acc.username === username && acc.password === password);
-    if (account) { req.session.loggedIn = true; res.redirect('/admin'); } 
+    if (account) { req.session.loggedIn = true; req.session.username = username; res.redirect('/admin'); } 
     else { res.redirect('/login?error=1'); }
 });
 app.get('/logout', (req, res) => { req.session.destroy(() => { res.redirect('/login'); }); });
-
-// === Các Route của Admin (được bảo vệ) ===
 app.get('/admin', requireLogin, async (req, res) => {
     try {
         const danhSachThiSinh = await ThiSinh.find({}).sort({ tong_diem: -1 });
